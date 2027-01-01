@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.DS_Store
+.env
+# Do NOT ignore web/dist — built UI is committed for txAdmin recipe compatibility

@@ -3,11 +3,12 @@ import {
   Typography, Button, TextField, Select, MenuItem,
   FormControl, InputLabel, Divider, Switch, Chip,
   Dialog, DialogTitle, DialogContent, DialogActions,
-  Slider,
+  Slider, Tabs, Tab,
 } from '@mui/material';
 import styled from '@emotion/styled';
 import fetchNui from '../utils/fetchNui';
 import PageHeader from '../components/PageHeader';
+import VehicleTuning from './VehicleTuning';
 import { Permissions, SelfStatus, VehicleInfo } from '../types/common';
 
 interface Props {
@@ -62,10 +63,9 @@ const CATEGORIES: Record<string, string[]> = {
   Utility: ['trash', 'bulldozer', 'forklift', 'tractor', 'mower', 'handler', 'rigger'],
 };
 
-const GTA_COLORS = Array.from({ length: 160 }, (_, i) => i);
-
 const VehicleOptions: React.FC<Props> = ({ permissions, selfStatus, setSelfStatus, goBack, isDark }) => {
   const perms = permissions.vehicle_options || [];
+  const [tab, setTab] = useState(0);
   const [spawnModel, setSpawnModel] = useState('');
   const [spawnCategory, setSpawnCategory] = useState('Sports');
   const [vehInfo, setVehInfo] = useState<VehicleInfo>({ inVehicle: false });
@@ -135,12 +135,30 @@ const VehicleOptions: React.FC<Props> = ({ permissions, selfStatus, setSelfStatu
   const hasRepair = perms.includes('repair');
   const hasGodMode = perms.includes('godmode');
   const hasMods = perms.includes('mods');
+  const hasTuning = perms.includes('tuning') || hasMods;
   const hasDelete = perms.includes('delete');
 
   return (
     <>
       <PageHeader title="Vehicle Options" onBack={goBack} isDark={isDark} />
+      {hasTuning && (
+        <Tabs
+          value={tab}
+          onChange={(_, v) => setTab(v)}
+          variant="fullWidth"
+          textColor="inherit"
+          TabIndicatorProps={{ style: { background: '#b71c1c' } }}
+          sx={{ borderBottom: `1px solid ${isDark ? '#2a2a2a' : '#eee'}`, minHeight: 36 }}
+        >
+          <Tab label="Basics" sx={{ minHeight: 36, fontSize: '0.75rem' }} />
+          <Tab label="Tuning" sx={{ minHeight: 36, fontSize: '0.75rem' }} />
+        </Tabs>
+      )}
       <Scrollable>
+        {tab === 1 && hasTuning ? (
+          <VehicleTuning isDark={isDark} enabled={hasTuning} />
+        ) : (
+        <>
         {hasSpawn && (
           <>
             <SectionTitle>Spawn Vehicle</SectionTitle>
@@ -332,6 +350,8 @@ const VehicleOptions: React.FC<Props> = ({ permissions, selfStatus, setSelfStatu
               </Row>
             )}
           </>
+        )}
+        </>
         )}
       </Scrollable>
 

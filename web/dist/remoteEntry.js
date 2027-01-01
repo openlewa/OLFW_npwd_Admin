@@ -7,7 +7,7 @@ let __tla = (async () => {
     "_export_sfc"
   ]);
   let p = {
-    "./config": () => (E([], false, "./config"), y("./__federation_expose_Config-CtJZUazm.js").then((e) => Object.keys(e).every((o) => m.has(o)) ? () => e.default : () => e))
+    "./config": () => (E([], false, "./config"), y("./__federation_expose_Config-DxshAclz.js").then((e) => Object.keys(e).every((o) => m.has(o)) ? () => e.default : () => e))
   };
   let w;
   w = {};

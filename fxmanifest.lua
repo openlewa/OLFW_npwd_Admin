@@ -11,7 +11,15 @@ lua54 'yes'
 
 shared_script '@ox_lib/init.lua'
 shared_script 'config.lua'
-client_script 'client/client.lua'
+shared_script 'data/weapon_components.lua'
+
+client_scripts {
+    'client/client.lua',
+    'client/weapons.lua',
+    'client/appearance.lua',
+    'client/vehicles.lua',
+}
+
 server_script 'server/server.lua'
 
 ui_page 'web/dist/index.html'

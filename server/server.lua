@@ -27,11 +27,11 @@ lib.callback.register('npwd_admin:getPermissions', function(source)
             local catActions = {
                 online_players = { 'spectate', 'teleport', 'bring', 'kick', 'freeze', 'kill', 'summon', 'message' },
                 player_options = { 'godmode', 'invisible', 'stamina', 'noragdoll', 'wanted', 'heal' },
-                vehicle_options = { 'spawn', 'repair', 'godmode', 'mods', 'delete' },
-                weapon_options = { 'give', 'remove', 'ammo' },
+                vehicle_options = { 'spawn', 'repair', 'godmode', 'mods', 'tuning', 'delete' },
+                weapon_options = { 'give', 'remove', 'ammo', 'attachments' },
                 teleport = { 'waypoint', 'coords', 'saved' },
                 world = { 'time', 'weather', 'blackout', 'freeze_time' },
-                appearance = { 'ped' },
+                appearance = { 'ped', 'clothing', 'outfits' },
                 misc = { 'noclip', 'coords', 'serverinfo' },
             }
             for _, action in ipairs(catActions[cat] or {}) do

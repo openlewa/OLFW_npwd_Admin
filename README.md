@@ -18,33 +18,35 @@ Der Admin öffnet einfach das Handy im Spiel und findet das Admin-Panel als rote
 |---|---|
 | **Online Players** | Spielerliste, Teleport zu, Bring/Summon, Spectate, Freeze/Unfreeze, Kill, Kick, Private Message |
 | **Player Options** | God Mode, Unsichtbar, Unbegrenzte Ausdauer, Kein Ragdoll, Blut reinigen, Heilen/Rüstung, Fahndungslevel |
-| **Vehicle Options** | Fahrzeug spawnen (nach Kategorie oder Modellname), Reparieren, Reinigen, Umkippen, God Mode, Farben, Lackierung, Extras, Neon, Nummernschildtext, Löschen |
-| **Weapon Options** | Waffe geben/entfernen (alle GTA V Kategorien), Munition setzen, Alle Waffen entfernen |
-| **Teleport** | Wegpunkt, Koordinaten-Eingabe, Gespeicherte Orte (lokal gespeichert) |
+| **Vehicle Options** | Fahrzeug spawnen, Reparieren, Reinigen, Umkippen, God Mode, Farben, Lackierung, Extras, Neon, Nummernschild · **Vollständiges Tuning** (Mod-Typen 0–48, Performance/Visual/Benny’s, Turbo, Xenon + Farbe, Reifentyp, Window Tint, Plate Type, Max Performance / Reset) |
+| **Weapon Options** | Waffe geben/entfernen, Munition · **Attachments** (Suppressor, Flashlight, Scopes, Grips, Magazine, Muzzle, Finishes/Camos, Tints inkl. Mk2) aus `data/weapon_components.lua`, gefiltert mit `DoesWeaponTakeWeaponComponent` |
+| **Teleport** | Wegpunkt, Koordinaten-Eingabe, Gespeicherte Orte (KVP) |
 | **World** | Zeit (inkl. Einfrieren), Wetter (alle Typen), Blackout-Modus |
-| **Appearance** | Ped-Modell wechseln |
+| **Appearance** | Ped-Modell · **Kleidungseditor** (Komponenten 0–11 + Props 0/1/2/6/7, Drawable/Texture-Slider, Live-Preview) · **Outfits** (8 KVP-Slots) · optional Button zu fivem-appearance |
 | **Misc** | Noclip (W/S/A/D + Leertaste/Strg + Shift für schnell), Koordinatenanzeige, Server-Info |
 
-#### Nicht implementiert / Einschränkungen
+#### Persistenz Appearance
 
-- **Spectate via Telefon:** Das Telefon-NUI schließt sich, während der Spectate-Modus aktiv ist. F5 beendet das Spectaten. Dies ist eine technische Einschränkung von NUI.
-- **Vollständige Ped-Anpassung (Kleidung, Frisur):** Nur Modellwechsel, keine Slot-basierte Bearbeitung – komplex und außerhalb des Telefon-UI-Scopes.
-- **Fahrzeug-Mods (Motor-Tuning, 300+ Einträge):** Nur Farbe, Lackierung, Extras und Neon – vollständiges Tuning-Menü wäre zu groß für Smartphone-UI.
-- **Waffen-Attachments:** Ausgelassen (nicht genug Platz im UI, für die meisten Server nicht relevant).
+Outfits werden in **Resource-KVP** gespeichert. Im openlewa `ND_Core`-Schema gibt es keine dedizierte Appearance-Spalte (nur `metadata`). Wenn `fivem-appearance` / `illenium-appearance` läuft, wird `getPedAppearance`/`setPlayerAppearance` best-effort genutzt; der eingebaute Editor funktioniert standalone.
+
+#### Einschränkungen
+
+- **Spectate via Telefon:** Das Telefon-NUI schließt sich während Spectate. F5 beendet Spectate (NUI-Limitierung).
+- **Head overlays / Tattoos / Makeup:** Nicht im eingebauten Editor (dafür optional fivem-appearance öffnen).
 
 ### Berechtigungen
 
 Alle privilegierten Aktionen werden **server-seitig** mit ACE-Permissions geprüft.
-Der Client vertraut niemals selbst auf seine eigene Berechtigung.
-
-Beispiel `permissions.cfg` ist im Repo enthalten. Schema:
+Neue Permission-Keys u. a.:
 
 ```
-add_ace group.admin npwd_admin allow
-add_ace group.admin npwd_admin.online_players.kick allow
-add_ace group.admin npwd_admin.vehicle_options.spawn allow
-# … (alle Einträge in permissions.cfg)
+npwd_admin.weapon_options.attachments
+npwd_admin.appearance.clothing
+npwd_admin.appearance.outfits
+npwd_admin.vehicle_options.tuning
 ```
+
+Vollständige Liste: `permissions.cfg`.
 
 ### Installation
 
@@ -58,7 +60,8 @@ add_ace group.admin npwd_admin.vehicle_options.spawn allow
 - [npwd](https://github.com/project-error/npwd) – Telefon-Framework
 - [ox_lib](https://github.com/overextended/ox_lib) – Callbacks & Notifications
 - [ND_Core](https://github.com/ND-Framework/ND_Core) (empfohlen, nicht zwingend)
-- [vi-hud](https://github.com/RickyV33/vi-hud) (optional, für HUD-Kompatibilität)
+- [fivem-appearance](https://github.com/pedr0fontoura/fivem-appearance) (optional, öffnet vollen Editor)
+- [vi-hud](https://github.com/RickyV33/vi-hud) (optional)
 
 ---
 
@@ -75,24 +78,26 @@ Admins open their in-game phone and find the admin panel as a red shield tile.
 |---|---|
 | **Online Players** | Player list, teleport to, bring/summon, spectate, freeze/unfreeze, kill, kick, private message |
 | **Player Options** | God mode, invisible, unlimited stamina, no ragdoll, clear blood, heal/armor, wanted level |
-| **Vehicle Options** | Spawn vehicle (by category or typed name), repair, clean, flip, god mode, colors, livery, extras, neon, plate text, delete |
-| **Weapon Options** | Give/remove weapons (all GTA V categories), set ammo, remove all weapons |
-| **Teleport** | Waypoint, coordinate input, saved locations (stored in resource KVP) |
+| **Vehicle Options** | Spawn, repair, clean, flip, god mode, colors, livery, extras, neon, plate · **Full tuning** (mod types 0–48, performance/visual/Benny’s, turbo, xenon + color, wheel type, window tint, plate type, max performance / reset) |
+| **Weapon Options** | Give/remove weapons, ammo · **Attachments** (suppressor, flashlight, scopes, grips, mags, muzzle, finishes/camos, tints incl. Mk2) from `data/weapon_components.lua`, filtered with `DoesWeaponTakeWeaponComponent` |
+| **Teleport** | Waypoint, coordinate input, saved locations (KVP) |
 | **World** | Time (incl. freeze), weather (all types), blackout mode |
-| **Appearance** | Change ped model |
-| **Misc** | Noclip (W/S/A/D + Space/Ctrl + Shift for fast), coordinate display, server info |
+| **Appearance** | Ped model · **Clothing editor** (components 0–11 + props 0/1/2/6/7, drawable/texture sliders, live preview) · **Outfits** (8 KVP slots) · optional fivem-appearance button |
+| **Misc** | Noclip, coordinate display, server info |
 
-#### Not implemented / Limitations
+#### Appearance persistence
 
-- **Spectate via phone UI:** The phone NUI closes while spectate is active. Press F5 to exit. This is an NUI technical limitation.
-- **Full ped customisation (clothing, hair):** Only model switching; slot-based editing is out of scope for a phone UI.
-- **Vehicle performance mods (300+ entries):** Only color, livery, extras, and neon — full tuning menu would be too large for a phone screen.
-- **Weapon attachments:** Omitted (component lists are large and server-specific).
+Outfits are stored in **resource KVP**. openlewa `ND_Core` has no dedicated appearance column (metadata only). When `fivem-appearance` / `illenium-appearance` is running, `getPedAppearance`/`setPlayerAppearance` is used best-effort; the built-in editor works standalone.
+
+#### Limitations
+
+- **Spectate via phone UI:** Phone NUI closes while spectating. Press F5 to exit.
+- **Head overlays / tattoos / makeup:** Not in the built-in editor (optional fivem-appearance button).
 
 ### Permissions
 
 All privileged actions are validated **server-side** using ACE permissions.
-The client never self-authorises. See `permissions.cfg` for the full example.
+New keys include `weapon_options.attachments`, `appearance.clothing`, `appearance.outfits`, `vehicle_options.tuning`. See `permissions.cfg`.
 
 ### Installation
 
@@ -106,6 +111,7 @@ The client never self-authorises. See `permissions.cfg` for the full example.
 - [npwd](https://github.com/project-error/npwd) – Phone framework
 - [ox_lib](https://github.com/overextended/ox_lib) – Callbacks & notifications
 - [ND_Core](https://github.com/ND-Framework/ND_Core) (recommended, not required)
+- [fivem-appearance](https://github.com/pedr0fontoura/fivem-appearance) (optional)
 - [vi-hud](https://github.com/RickyV33/vi-hud) (optional)
 
 ---
